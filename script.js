@@ -2,42 +2,50 @@ const games = [
     {
         name: "Snake",
         category: "Arcade",
-        icon: "🐍"
+        icon: "🐍",
+        url: "games/snake.html"
     },
     {
         name: "2048",
         category: "Puzzle",
-        icon: "🧩"
+        icon: "🧩",
+        url: "#"
     },
     {
         name: "Memory Cards",
         category: "Brain",
-        icon: "🧠"
+        icon: "🧠",
+        url: "#"
     },
     {
         name: "Racing",
         category: "Racing",
-        icon: "🏎️"
+        icon: "🏎️",
+        url: "#"
     },
     {
         name: "Basketball",
         category: "Sports",
-        icon: "🏀"
+        icon: "🏀",
+        url: "#"
     },
     {
         name: "Tic Tac Toe",
         category: "Puzzle",
-        icon: "❌"
+        icon: "❌",
+        url: "#"
     },
     {
         name: "Space Shooter",
         category: "Action",
-        icon: "🚀"
+        icon: "🚀",
+        url: "#"
     },
     {
         name: "Chess",
         category: "Strategy",
-        icon: "♟️"
+        icon: "♟️",
+        url: "#"
     }
 ];
 
@@ -48,8 +56,7 @@ function displayGames(list) {
     gamesContainer.innerHTML = "";
 
     if (list.length === 0) {
-        gamesContainer.innerHTML =
-            "<p>No games found.</p>";
+        gamesContainer.innerHTML = "<p>No games found.</p>";
         return;
     }
 
@@ -61,7 +68,11 @@ function displayGames(list) {
             <div class="game-icon">${game.icon}</div>
             <h3>${game.name}</h3>
             <p>${game.category}</p>
-            <button type="button">Coming Soon</button>
+            ${
+                game.url !== "#"
+                ? `<a class="play-button" href="${game.url}">Play Now</a>`
+                : `<button disabled>Coming Soon</button>`
+            }
         `;
 
         gamesContainer.appendChild(card);

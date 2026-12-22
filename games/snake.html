@@ -158,12 +158,40 @@ function draw() {
             }
         }
     }
+// Draw a bright red apple
+const ax = food.x + 10;
+const ay = food.y + 11;
 
-    // Draw apple
-    ctx.font = "21px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("🍎", food.x + 10, food.y + 10);
+// Apple body
+ctx.beginPath();
+ctx.moveTo(ax, ay - 5);
+ctx.bezierCurveTo(ax - 13, ay - 16, ax - 17, ay + 3, ax - 7, ay + 9);
+ctx.quadraticCurveTo(ax, ay + 15, ax, ay + 11);
+ctx.quadraticCurveTo(ax + 12, ay + 15, ax + 16, ay + 1);
+ctx.bezierCurveTo(ax + 18, ay - 11, ax + 7, ay - 14, ax, ay - 5);
+ctx.fillStyle = "#ed2020";
+ctx.fill();
+
+// Apple highlight
+ctx.beginPath();
+ctx.ellipse(ax - 7, ay - 1, 3, 6, -0.4, 0, Math.PI * 2);
+ctx.fillStyle = "#ff8585";
+ctx.fill();
+
+// Stem
+ctx.beginPath();
+ctx.moveTo(ax, ay - 7);
+ctx.lineTo(ax + 2, ay - 14);
+ctx.strokeStyle = "#633719";
+ctx.lineWidth = 2;
+ctx.stroke();
+
+// Leaf
+ctx.beginPath();
+ctx.ellipse(ax + 6, ay - 12, 5, 2.5, -0.4, 0, Math.PI * 2);
+ctx.fillStyle = "#16852b";
+ctx.fill();
+
 
     // Draw snake body
     ctx.beginPath();
